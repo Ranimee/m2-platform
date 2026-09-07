@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M2 Platform Login</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=20">
+</head>
+
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-card">
+      <img src="assets/logo/image.png?v=3" alt="OpEx Logo" class="login-opex-top-logo">
+      <div class="brand-block">
+        <div class="logo-text">LEONI</div>
+        <p class="eyebrow">M2 Platform</p>
+
+
+        <h1>Continuous Improvement Workflow</h1>
+        <p class="muted">Developed by: Ranim Boughdiri</p>
+      </div>
+      <form id="loginForm" class="form-grid">
+        <label>
+          Email
+          <input type="email" id="email" required placeholder="opex@leoni.local" autocomplete="username">
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" required placeholder="password123" autocomplete="current-password">
+        </label>
+        <button class="btn primary" type="submit">Login</button>
+        <p id="loginMessage" class="message"></p>
+      </form>
+
+      <div class="request-account-area">
+        <button class="btn secondary" type="button" id="showRequestAccountBtn">
+          Request Account
+        </button>
+      </div>
+
+      <form id="requestAccountForm" class="auth-form" style="display: none;">
+        <h3>Request Account</h3>
+
+        <label>
+          Full Name
+          <input type="text" name="name" required />
+        </label>
+
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+
+        <label>
+          Password
+          <input type="password" name="password" required minlength="6" />
+        </label>
+
+        <label>
+          Function
+          <select name="role" required>
+            <option value="">Select function</option>
+            <option value="opex">OpEx</option>
+            <option value="ci_coordinator">CI Coordinator</option>
+            <option value="controlling">Controlling</option>
+            <option value="plant_manager">Plant Manager</option>
+            <option value="pai">Payroll</option>
+          </select>
+        </label>
+
+        <label>
+          Plant
+          <select name="plant" id="requestAccountPlant">
+            <option value="">Select plant</option>
+          </select>
+        </label>
+
+        <button class="btn primary" type="submit">
+          Submit Request
+        </button>
+
+        <button class="btn secondary" type="button" id="backToLoginBtn">
+          Back to Login
+        </button>
+      </form>
+      <details class="demo-box">
+        <summary>Demo accounts</summary>
+        <div class="demo-grid">
+          <button data-email="opex@leoni.local">OpEx</button>
+          <button data-email="ci@leoni.local">CI Coordinator</button>
+          <button data-email="controlling@leoni.local">Controlling</button>
+          <button data-email="plant.manager@leoni.local">Plant Manager</button>
+          <button data-email="pai@leoni.local">Payroll</button>
+          <button data-email="admin@leoni.local">Admin</button>
+        </div>
+      </details>
+    </section>
+  </main>
+  <script src="assets/js/login.js?v=132"></script>
+</body>
+
+</html>

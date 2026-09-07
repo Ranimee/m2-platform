@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M2 Platform</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=35">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="logo-text">LEONI</div>
+      <p class="eyebrow">M2 Platform</p>
+
+      <nav id="sideNav" class="side-nav"></nav>
+
+      <div class="sidebar-opex-logo">
+        <img src="assets/logo/opex-orange.png?v=3" alt="OpEx Logo">
+      </div>
+
+      <button id="logoutBtn" class="btn ghost logout">Logout</button>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Home Page</h1>
+          <p id="roleText" class="muted"></p>
+        </div>
+
+        <div class="top-actions">
+          <button data-route="home" class="icon-tab active">⌂<span>Home Page</span></button>
+          <button data-route="my-page" class="icon-tab">▣<span>My Page</span></button>
+          <button data-route="tasks" class="icon-tab">☷<span>Tasks</span></button>
+        </div>
+      </header>
+
+      <section id="alert" class="alert hidden"></section>
+
+      <!-- HOME / DASHBOARD -->
+      <section id="home" class="route-section">
+        <div class="section-head">
+          <h2>Dashboard</h2>
+          <p>
+            Overview of M2 savings in K€, country targets, plant savings, segment
+            savings, and department savings.
+          </p>
+        </div>
+
+        <div class="content-card">
+          <h3>Dashboard Filter</h3>
+          <p class="muted">Select a year and plant to view dashboard achievement.</p>
+
+          <label>
+            Year
+            <select id="dashboardYearFilter"></select>
+          </label>
+
+          <label>
+            Plant
+            <select id="dashboardPlantFilter">
+              <option value="all">All Plants / Country</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="summaryCards" class="card-grid"></div>
+
+        <div class="content-card">
+          <div class="table-toolbar">
+            <h3>M2 Follow-Up Country</h3>
+          </div>
+
+          <div class="table-wrap">
+            <table id="monthlyTable" class="data-table"></table>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3 id="chartTitle">M2 Saving Country 2025</h3>
+          <canvas id="savingChart" width="1100" height="420"></canvas>
+        </div>
+
+        <div class="content-card">
+          <h3>Plant Saving Summary</h3>
+          <p class="muted">
+            PROD and Maintenance ideas count 100% for the plant. Other departments
+            count 50% for the plant.
+          </p>
+
+          <div class="table-wrap">
+            <table id="plantTable" class="data-table"></table>
+          </div>
+        </div>
+
+        <div id="segmentPanel" class="content-card hidden">
+          <h3>Segment Saving Summary</h3>
+          <p class="muted">Visible only when one plant is selected.</p>
+
+          <div class="table-wrap">
+            <table id="segmentTable" class="data-table"></table>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <h3>Department Saving Chart</h3>
+          <canvas id="departmentChart" width="850" height="380"></canvas>
+        </div>
+
+        <div class="content-card">
+          <h3>Department Saving Summary</h3>
+          <p class="muted">
+            The table shows the real saving submitted by each department. Plant allocation rules are handled separately
+            in the plant summary.
+          </p>
+
+          <div class="table-wrap">
+            <table id="departmentTable" class="data-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBMIT IDEA -->
+      <section id="submit" class="route-section hidden">
+        <div class="section-head">
+          <h2>Submit Idea</h2>
+          <p>OpEx creates a new CIP idea and sends it to the CI Coordinator for validation.</p>
+        </div>
+
+        <form id="ideaForm" class="form-grid" enctype="multipart/form-data">
+          <label>
+            Idea IDM N°
+            <input name="cip_idm_number" placeholder="IDM reference">
+          </label>
+
+          <label>
+            Idea Title
+            <input name="title" required placeholder="Example: Reduce energy consumption">
+          </label>
+
+          <label>
+            Idea Leader Name
+            <input name="cip_leader_name" placeholder="Leader name" required>
+          </label>
+          
+          <label>
+            Idea Leader Matricule
+            <input name="cip_leader_matricule" placeholder="Employee matricule" required>
+          </label>
+
+          <label>
+            Idea Leader Email
+            <input name="cip_leader_email" type="email" placeholder="employee@company.com" required>
+          </label>
+
+          <label>
+            Plant
+            <select name="plant" id="ideaPlant" required>
+              <option value="">Select Plant</option>
+            </select>
+          </label>
+
+          <label>
+            Department
+            <select name="department" required>
+              <option value="">Select Department</option>
+              <option value="Financial Management & IT">Financial Management & IT</option>
+              <option value="SCM">SCM</option>
+              <option value="QM">QM</option>
+              <option value="HSEE">HSEE</option>
+              <option value="P&I">P&I</option>
+              <option value="Communication">Communication</option>
+              <option value="HR">HR</option>
+              <option value="PROD">PROD</option>
+              <option value="Maintenance">Maintenance</option>
+            </select>
+          </label>
+
+          <label>
+            Segment
+            <select name="segment" id="ideaSegment" required>
+              <option value="">Select Plant First</option>
+            </select>
+          </label>
+
+          <label>
+            Month
+            <select name="month">
+              <option>January</option>
+              <option>February</option>
+              <option>March</option>
+              <option>April</option>
+              <option>May</option>
+              <option>June</option>
+              <option>July</option>
+              <option>August</option>
+              <option>September</option>
+              <option>October</option>
+              <option>November</option>
+              <option>December</option>
+            </select>
+          </label>
+
+          <label>
+            Kaizen Card / Idea Document
+            
+            <input type="file" name="kaizen_card" required />
+          </label>
+
+          <div class="form-actions full-row">
+            <button class="btn primary" type="submit">Submit Idea</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- MY PAGE -->
+      <section id="my-page" class="route-section hidden">
+        <div class="section-head">
+          <h2>My Page</h2>
+          <p>History of submitted ideas and current state of CIP progress.</p>
+        </div>
+
+        <div class="content-card">
+          <h3>My Ideas Filter</h3>
+
+          <label>
+            Year
+            <select id="myPageYearFilter"></select>
+          </label>
+
+          <label>
+            Plant
+            <select id="myPagePlantFilter">
+              <option value="all">All Plants</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="content-card">
+          <div class="table-toolbar">
+            <h3>Idea History</h3>
+
+            <div>
+              <select id="statusFilter">
+                <option value="">All statuses</option>
+                <option>Pending</option>
+                <option>Validated</option>
+                <option>Rejected</option>
+                <option>Saving Calculation</option>
+                <option>CIP Validation</option>
+                <option>Participant Split Confirmation</option>
+                
+                <option>Closed</option>
+              </select>
+
+              <button class="btn small" id="refreshIdeas">Refresh</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table id="ideasTable" class="data-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASKS -->
+      <section id="tasks" class="route-section hidden">
+        <div class="section-head">
+          <h2>Tasks</h2>
+          <p id="taskIntro">Role based tasks will appear here.</p>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <!-- ACCOUNT REQUESTS -->
+      <section id="account-requests" class="route-section hidden">
+        <div class="section-head">
+          <h2>Account Requests</h2>
+          <p>Approve or reject new user account requests.</p>
+        </div>
+
+        <div id="accountRequestsPage"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="historyDialog" class="modal">
+    <div class="modal-head">
+      <h3>Status history</h3>
+      <button id="closeHistory" class="btn icon-only">×</button>
+    </div>
+
+    <div id="historyBody"></div>
+  </dialog>
+
+  <script src="assets/js/app.js?v=137"></script>
+</body>
+
+</html>
