@@ -706,8 +706,8 @@ if ($action === 'ci_decision') {
         'message' =>
             'Innovation validated and sent to OpEx for participant split confirmation.'
     ]);
- }
-   }
+ 
+    }
     if ($decision === 'validated') {
         $newStatus = 'Validated';
         $historyNote = 'CI Coordinator validated the idea.';
@@ -766,8 +766,8 @@ if ($action === 'ci_decision') {
         'success' => true,
         'message' => $historyNote
     ]);
-
-if ($action === 'controlling_submit' || $action === 'controlling_validate') {
+    }
+ if ($action === 'controlling_submit' || $action === 'controlling_validate') {
     if (!in_array($user['role'], ['controlling', 'admin'], true)) {
         json_response([
             'success' => false,
@@ -991,7 +991,7 @@ switch ($action) {
       ]);
       break;
     
-
+    
     default:
     if ($action === 'plant_criteria_validate') {
     if (!in_array($user['role'], ['plant_manager', 'admin'], true)) {
