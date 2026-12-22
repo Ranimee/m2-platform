@@ -24,46 +24,9 @@ A complete XAMPP/PHP + MySQL project built from the M2 Platform PDF flow.
   - Mark employee email notification as sent
 - MySQL database schema and seed data
 
-## Requirements
+![Uploading Screenshot 2026-12-22 213814.png…]()
 
-- XAMPP with Apache + MySQL
-- VS Code
-- Browser
 
-## Install and run
-
-1. Copy this folder to your XAMPP htdocs directory:
-
-   Windows example:
-   ```txt
-   C:\xampp\htdocs\m2-platform
-   ```
-
-   Linux/Mac example:
-   ```bash
-   /opt/lampp/htdocs/m2-platform
-   ```
-
-2. Start XAMPP:
-   - Start Apache
-   - Start MySQL
-
-3. Open phpMyAdmin:
-
-   ```txt
-   http://localhost/phpmyadmin
-   ```
-
-4. Import the database:
-   - Click Import
-   - Choose `database.sql`
-   - Click Go
-
-5. Open the app:
-
-   ```txt
-   http://localhost/m2-platform/
-   ```
 
 ## Initial Admin account
 
@@ -76,13 +39,7 @@ Temporary password: password123
 
 Other users must submit an account request and wait for Admin approval.
 
-## VS Code workflow
 
-1. Open VS Code.
-2. File > Open Folder.
-3. Select `C:\xampp\htdocs\m2-platform`.
-4. Edit HTML/CSS/JS/PHP files.
-5. Refresh browser at `http://localhost/m2-platform/`.
 
 ## Database connection
 
@@ -101,9 +58,7 @@ You can edit it in:
 config/db.php
 ```
 
-## File uploads
 
-Uploaded documents are stored in:
 
 ```txt
 uploads/
