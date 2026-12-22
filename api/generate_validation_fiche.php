@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../config/helpers.php';
-require_once __DIR__ . '/../lib/fpdf/fpdf.php';
+require_once __DIR__ . '/../Lib/fpdf/fpdf.php';
 
 $user = require_login();
 $pdo = db();

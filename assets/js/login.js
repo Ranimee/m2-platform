@@ -27,14 +27,6 @@ async function checkSession() {
 
 checkSession();
 
-/* Demo account buttons */
-document.querySelectorAll(".demo-grid button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    emailInput.value = btn.dataset.email;
-    passwordInput.value = "password123";
-  });
-});
-
 /* Normal login */
 if (form) {
   form.addEventListener("submit", async (event) => {

@@ -65,22 +65,16 @@ A complete XAMPP/PHP + MySQL project built from the M2 Platform PDF flow.
    http://localhost/m2-platform/
    ```
 
-## Demo accounts
+## Initial Admin account
 
-All accounts use this password:
+The fresh database creates only this approved account:
 
 ```txt
-password123
+Email: admin@leoni.local
+Temporary password: password123
 ```
 
-| Role | Email |
-|---|---|
-| OpEx | opex@leoni.local |
-| CI Coordinator | ci@leoni.local |
-| Controlling | controlling@leoni.local |
-| Plant Manager | plant.manager@leoni.local |
-| PAI | pai@leoni.local |
-| Admin | admin@leoni.local |
+Other users must submit an account request and wait for Admin approval.
 
 ## VS Code workflow
 

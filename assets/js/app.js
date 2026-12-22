@@ -2753,7 +2753,7 @@ function renderCiTasks() {
              <p>
              <strong>Kaizen Card:</strong>
              <a href="${escapeHtml(idea.kaizen_card_path)}" target="_blank">
-             Open Kaizen Card / Idea Document
+             Open Kaizen Card
              </a>
             </p>
             `
